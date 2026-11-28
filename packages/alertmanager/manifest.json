@@ -1,9 +1,9 @@
 {
   "name": "alertmanager",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "display_name": "Alertmanager",
   "description": "Alertmanager webhook notifications as typed alert events. It parses only and reaches no host.",
-  "grants": {"secrets": ["webhook_token"]},
+  "grants": {"secrets": ["webhook_token.token"]},
   "events": [
     {
       "name": "alert",
@@ -26,5 +26,5 @@
     }
   ],
   "capabilities": {"intake": true},
-  "webhook": {"scheme": "bearer", "header": "Authorization", "prefix": "Bearer ", "secret": "webhook_token"}
+  "webhook": {"scheme": "bearer", "header": "Authorization", "prefix": "Bearer ", "secret": "webhook_token.token"}
 }

@@ -14,7 +14,7 @@ function query(params: Record<string, string>): string {
 
 function bearer(): string | null {
   try {
-    return secret("bearer_token") || null;
+    return secret("bearer_token.token") || null;
   } catch (e) {
     // The token is optional: a server without one has none stored.
     return null;

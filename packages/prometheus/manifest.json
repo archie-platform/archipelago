@@ -1,41 +1,89 @@
 {
   "name": "prometheus",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "display_name": "Prometheus",
   "description": "Read-only PromQL queries against a Prometheus server, as lookups.",
   "settings": [
-    {"key": "url", "label": "Server URL", "description": "The base URL of the Prometheus server.", "type": "string", "required": true, "example": "http://prometheus.monitoring.svc:9090"},
-    {"key": "bearer_token", "label": "Bearer token", "description": "Sent to the server when it needs one.", "type": "string", "secret": true}
+    {
+      "key": "url",
+      "label": "Server URL",
+      "description": "The base URL of the Prometheus server.",
+      "type": "string",
+      "required": true,
+      "example": "http://prometheus.monitoring.svc:9090"
+    }
   ],
-  "grants": {"hosts": ["*"], "secrets": ["bearer_token"]},
+  "grants": {
+    "hosts": [
+      "*"
+    ],
+    "secrets": [
+      "bearer_token.token"
+    ]
+  },
   "operations": [
     {
       "name": "query",
       "description": "Run an instant PromQL query and return the result as JSON. Prometheus computes forecasts such as predict_linear; ask it, don't estimate.",
       "class": "lookup",
       "input": {
-        "type": "object", "required": ["query"], "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
         "properties": {
-          "query": {"type": "string", "minLength": 1, "maxLength": 4096},
-          "time": {"type": "string", "description": "RFC 3339 time or Unix seconds. Defaults to now."}
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "time": {
+            "type": "string",
+            "description": "RFC 3339 time or Unix seconds. Defaults to now."
+          }
         }
       },
-      "effect": {"read_only": true, "summary": "reads a metric value"}
+      "effect": {
+        "read_only": true,
+        "summary": "reads a metric value"
+      }
     },
     {
       "name": "query_range",
       "description": "Run a PromQL query over a time range and return the series as JSON.",
       "class": "lookup",
       "input": {
-        "type": "object", "required": ["query", "start", "end", "step"], "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "query",
+          "start",
+          "end",
+          "step"
+        ],
+        "additionalProperties": false,
         "properties": {
-          "query": {"type": "string", "minLength": 1, "maxLength": 4096},
-          "start": {"type": "string"},
-          "end": {"type": "string"},
-          "step": {"type": "string", "description": "A duration such as 60s, or seconds."}
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "step": {
+            "type": "string",
+            "description": "A duration such as 60s, or seconds."
+          }
         }
       },
-      "effect": {"read_only": true, "summary": "reads a metric over a range"}
+      "effect": {
+        "read_only": true,
+        "summary": "reads a metric over a range"
+      }
     }
   ]
 }

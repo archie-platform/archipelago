@@ -67,7 +67,7 @@ function run(req: { operation: string; input: { host: string; path: string; olde
   const at = target.address.lastIndexOf(":");
   const host = at < 0 ? target.address : target.address.slice(0, at);
   const port = at < 0 ? 22 : parseInt(target.address.slice(at + 1), 10);
-  const handle = dial(host, port, { protocol: "ssh", user: target.user, auth: "ssh_key" });
+  const handle = dial(host, port, { protocol: "ssh", user: target.user, auth: "ssh_key.private_key" });
   try {
     const res = conn.exec(handle, cmd);
     if (res.exit !== 0) throw new Error(`command exited ${res.exit}: ${res.stderr.slice(0, 200)}`);

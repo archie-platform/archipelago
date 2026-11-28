@@ -1,6 +1,6 @@
 {
   "name": "host",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "display_name": "Host",
   "description": "Read-only lookups on configured hosts over SSH: filesystem usage, directory sizes and old files. Core pins each host's key and holds the SSH key; commands are confined to the paths configured for each host.",
   "settings": [
@@ -22,7 +22,7 @@
       }
     ],
     "secrets": [
-      "ssh_key"
+      "ssh_key.private_key"
     ]
   },
   "operations": [
