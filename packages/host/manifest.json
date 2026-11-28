@@ -4,37 +4,108 @@
   "display_name": "Host",
   "description": "Read-only lookups on configured hosts over SSH: filesystem usage, directory sizes and old files. Core pins each host's key and holds the SSH key; commands are confined to the paths configured for each host.",
   "settings": [
-    {"key": "hosts", "label": "Hosts", "description": "The hosts it reaches, as JSON, each with its address, user and the path roots lookups may read.", "type": "string", "required": true,
-     "example": "[{\"name\": \"web-1\", \"address\": \"web-1.example.com:22\", \"user\": \"archie\", \"paths\": [\"/var/log\"]}]"}
-    ,
-    {"key": "dial_targets", "label": "SSH targets", "description": "The hosts core may open ssh sessions to, as JSON, each with its pinned host key.", "type": "string", "required": true,
-     "example": "[{\"host\": \"web-1.example.com\", \"port\": 22, \"protocol\": \"ssh\", \"host_key\": \"SHA256:...\"}]"}
+    {
+      "key": "hosts",
+      "label": "Hosts",
+      "description": "The hosts it reaches, as JSON, each with its address, user and the path roots lookups may read.",
+      "type": "string",
+      "required": true,
+      "example": "[{\"name\": \"web-1\", \"address\": \"web-1.example.com:22\", \"user\": \"archie\", \"paths\": [\"/var/log\"]}]"
+    }
   ],
-  "grants": {"dial": [{"host": "*", "port": 22, "protocol": "ssh"}], "secrets": ["ssh_key"]},
+  "grants": {
+    "dial": [
+      {
+        "host": "*",
+        "port": 22,
+        "protocol": "ssh"
+      }
+    ],
+    "secrets": [
+      "ssh_key"
+    ]
+  },
   "operations": [
     {
       "name": "disk_usage",
       "description": "Filesystem usage for the filesystem that holds a path.",
       "class": "lookup",
-      "input": {"type": "object", "required": ["host", "path"], "additionalProperties": false,
-        "properties": {"host": {"type": "string"}, "path": {"type": "string"}}},
-      "effect": {"read_only": true, "summary": "reads filesystem usage"}
+      "input": {
+        "type": "object",
+        "required": [
+          "host",
+          "path"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "effect": {
+        "read_only": true,
+        "summary": "reads filesystem usage"
+      }
     },
     {
       "name": "dir_sizes",
       "description": "The size in bytes of each directory directly under a path, largest first.",
       "class": "lookup",
-      "input": {"type": "object", "required": ["host", "path"], "additionalProperties": false,
-        "properties": {"host": {"type": "string"}, "path": {"type": "string"}}},
-      "effect": {"read_only": true, "summary": "reads directory sizes"}
+      "input": {
+        "type": "object",
+        "required": [
+          "host",
+          "path"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      },
+      "effect": {
+        "read_only": true,
+        "summary": "reads directory sizes"
+      }
     },
     {
       "name": "old_files",
       "description": "Files under a path not modified for the given hours, with sizes, largest first, at most 200.",
       "class": "lookup",
-      "input": {"type": "object", "required": ["host", "path", "older_than_hours"], "additionalProperties": false,
-        "properties": {"host": {"type": "string"}, "path": {"type": "string"}, "older_than_hours": {"type": "integer", "minimum": 1, "maximum": 87600}}},
-      "effect": {"read_only": true, "summary": "lists old files"}
+      "input": {
+        "type": "object",
+        "required": [
+          "host",
+          "path",
+          "older_than_hours"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "host": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "older_than_hours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 87600
+          }
+        }
+      },
+      "effect": {
+        "read_only": true,
+        "summary": "lists old files"
+      }
     }
   ]
 }
