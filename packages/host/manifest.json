@@ -6,6 +6,9 @@
   "settings": [
     {"key": "hosts", "label": "Hosts", "description": "The hosts it reaches, as JSON, each with its address, user and the path roots lookups may read.", "type": "string", "required": true,
      "example": "[{\"name\": \"web-1\", \"address\": \"web-1.example.com:22\", \"user\": \"archie\", \"paths\": [\"/var/log\"]}]"}
+    ,
+    {"key": "dial_targets", "label": "SSH targets", "description": "The hosts core may open ssh sessions to, as JSON, each with its pinned host key.", "type": "string", "required": true,
+     "example": "[{\"host\": \"web-1.example.com\", \"port\": 22, \"protocol\": \"ssh\", \"host_key\": \"SHA256:...\"}]"}
   ],
   "grants": {"dial": [{"host": "*", "port": 22, "protocol": "ssh"}], "secrets": ["ssh_key"]},
   "operations": [
