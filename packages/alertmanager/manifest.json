@@ -1,0 +1,30 @@
+{
+  "name": "alertmanager",
+  "version": "0.2.0",
+  "display_name": "Alertmanager",
+  "description": "Alertmanager webhook notifications as typed alert events. It parses only and reaches no host.",
+  "grants": {"secrets": ["webhook_token"]},
+  "events": [
+    {
+      "name": "alert",
+      "schema": {
+        "type": "object",
+        "required": ["status", "fingerprint", "starts_at", "labels"],
+        "properties": {
+          "status": {"enum": ["firing", "resolved"]},
+          "alertname": {"type": "string"},
+          "fingerprint": {"type": "string"},
+          "labels": {"type": "object", "additionalProperties": {"type": "string"}},
+          "annotations": {"type": "object", "additionalProperties": {"type": "string"}},
+          "starts_at": {"type": "string"},
+          "ends_at": {"type": "string"},
+          "generator_url": {"type": "string"},
+          "receiver": {"type": "string"},
+          "group_key": {"type": "string"}
+        }
+      }
+    }
+  ],
+  "capabilities": {"intake": true},
+  "webhook": {"scheme": "bearer", "header": "Authorization", "prefix": "Bearer ", "secret": "webhook_token"}
+}
