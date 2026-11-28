@@ -1,0 +1,26 @@
+apiVersion: dev.archie.package.v1
+displayName: Semaphore
+description: Launches the Semaphore job templates an operator declares, each judged on the effect declared for it. Settings name the base URL, project and templates; the api credential slot holds a bearer token.
+version: 0.1.2
+grants:
+  credentials: [api]
+settings:
+  - key: base_url
+    label: Base URL
+    required: true
+  - key: project_id
+    label: Project
+    required: true
+    type: number
+  - key: templates
+    label: Templates
+    description: The job templates it may launch, as JSON.
+    required: true
+    type: text
+contributes:
+  extensions:
+    - surface: connector
+      path: bin/semaphore
+files:
+  - path: bin/semaphore
+    mode: 493

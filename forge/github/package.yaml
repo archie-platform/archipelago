@@ -1,0 +1,16 @@
+apiVersion: dev.archie.package.v1
+displayName: GitHub
+description: GitHub issues, pull requests and reviews for archie-core, as a token or a GitHub App.
+version: 1.3.0
+contributes:
+  extensions:
+    - surface: forge
+      path: bin/github
+authority:
+  egressHosts:
+    - api.github.com
+    - github.com
+    - codeload.github.com
+files:
+  - path: bin/github
+    mode: 493

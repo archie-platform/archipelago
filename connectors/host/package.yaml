@@ -1,0 +1,19 @@
+apiVersion: dev.archie.package.v1
+displayName: Host
+description: Read-only lookups on configured hosts over SSH, plus typed actions (delete old files, enable or disable an allowed timer, set one config key), each judged on its declared effect. Pinned host keys and a machine credential in the ssh slot.
+version: 0.1.2
+grants:
+  credentials: [ssh]
+settings:
+  - key: hosts
+    label: Hosts
+    description: The hosts it reaches, as JSON, each with its pinned host key and allowed paths.
+    required: true
+    type: text
+contributes:
+  extensions:
+    - surface: connector
+      path: bin/host
+files:
+  - path: bin/host
+    mode: 493

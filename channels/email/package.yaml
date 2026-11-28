@@ -1,0 +1,40 @@
+apiVersion: dev.archie.package.v1
+displayName: Email
+description: "Email chat channel: polls a mailbox over IMAP, routes mail from allowed, DMARC/DKIM-authenticated senders, replies over SMTP. The mail hosts are named by the operator's egress acceptance."
+version: 1.3.0
+contributes:
+  extensions:
+    - surface: channel
+      path: bin/email
+files:
+  - path: bin/email
+    mode: 493
+settings:
+  - key: imap_addr
+    label: IMAP address
+    description: host:port of the mailbox Archie polls, over TLS.
+    required: true
+  - key: smtp_addr
+    label: SMTP address
+    description: host:port Archie sends replies through.
+    required: true
+  - key: username
+    label: Username
+    required: true
+  - key: password_ref
+    label: Password
+    secret: true
+    required: true
+  - key: authserv_id
+    label: Authentication server ID
+    description: The authserv-id in Authentication-Results headers your mail server adds; other headers are ignored.
+    required: true
+  - key: allowed_senders
+    label: Allowed senders
+    type: list
+    description: Mail from anyone else is ignored.
+    required: true
+  - key: poll_interval
+    label: Poll interval
+    type: duration
+    description: How often the mailbox is polled. Defaults to 30s.

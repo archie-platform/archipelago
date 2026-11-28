@@ -1,0 +1,11 @@
+apiVersion: dev.archie.package.v1
+displayName: SOPS
+description: Resolve secret references from a sops-encrypted YAML, JSON or dotenv file, decrypted with the sops library.
+version: 2.0.0
+contributes:
+  extensions:
+    - surface: secretengine
+      path: bin/sops
+files:
+  - path: bin/sops
+    mode: 493

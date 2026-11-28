@@ -1,0 +1,33 @@
+apiVersion: dev.archie.package.v1
+displayName: Integrity
+description: Hold actions whose input trips the auditor's rule lens, with a System One judge that stays advisory until its eval passes.
+version: 1.0.0
+contributes:
+  extensions:
+    - surface: guard
+      path: bin/integrity
+files:
+  - path: bin/integrity
+    mode: 493
+settings:
+  - key: judge_api
+    label: Judge API
+    description: systemone (default) or openai-decisions.
+  - key: judge_base_url
+    label: Judge URL
+    description: The judge endpoint, including its version segment. Defaults to the OpenAI API for openai-decisions. No judge runs when empty for systemone.
+  - key: judge_model
+    label: Judge model
+    description: Defaults to gpt-6-luna for openai-decisions.
+  - key: judge_api_key
+    label: Judge API key
+    secret: true
+    description: Only when the endpoint needs one.
+  - key: judge_min_confidence
+    label: Minimum confidence
+    type: number
+    description: The confidence a trusted judge needs to promote a signal. Defaults to 0.9.
+  - key: eval_max_age_days
+    label: Evaluation age limit
+    type: number
+    description: How many days a passing evaluation stays trusted. Defaults to 90.

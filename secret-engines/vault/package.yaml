@@ -1,0 +1,27 @@
+apiVersion: dev.archie.package.v1
+displayName: Vault / OpenBao
+description: Resolve secret references from a KV secret over the Vault or OpenBao API.
+version: 1.2.0
+contributes:
+  extensions:
+    - surface: secretengine
+      path: bin/vault
+authority:
+  env:
+    - VAULT_ADDR
+    - VAULT_NAMESPACE
+    - VAULT_TOKEN
+    - VAULT_TOKEN_FILE
+    - VAULT_SECRET_PATH
+    - VAULT_K8S_ROLE
+    - VAULT_K8S_MOUNT
+    - VAULT_K8S_TOKEN_FILE
+    - VAULT_ROLE_ID
+    - VAULT_SECRET_ID
+    - VAULT_SECRET_ID_FILE
+    - VAULT_APPROLE_MOUNT
+    - VAULT_CACERT
+    - VAULT_CAPATH
+files:
+  - path: bin/vault
+    mode: 493

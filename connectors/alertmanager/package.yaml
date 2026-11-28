@@ -1,0 +1,11 @@
+apiVersion: dev.archie.package.v1
+displayName: Alertmanager
+description: Alertmanager webhook notifications as typed alert events. Parses only; it reaches no host.
+version: 0.1.1
+contributes:
+  extensions:
+    - surface: connector
+      path: bin/alertmanager
+files:
+  - path: bin/alertmanager
+    mode: 493

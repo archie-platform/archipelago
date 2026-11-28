@@ -1,0 +1,23 @@
+apiVersion: dev.archie.package.v1
+displayName: ServiceNow
+description: Records incidents and change requests on a ServiceNow instance, hears change approvals and rejections back as events, and answers CMDB lookups (owner, delegate, support group, environment, data class) plus change-calendar blackouts for the Timing guard. Settings name the instance URL; the api credential slot holds a basic username and password or a bearer token. Egress is the instance host, entered when the installation is accepted.
+version: 0.1.1
+authority:
+  credentialServices:
+    - api
+settings:
+  - key: instance_url
+    label: Instance URL
+    description: The instance's base URL, for example https://dev12345.service-now.com.
+    required: true
+  - key: poll_interval_seconds
+    label: Poll interval, seconds
+    description: How often change requests and incidents are polled for events. Defaults to 30.
+    type: number
+contributes:
+  extensions:
+    - surface: connector
+      path: bin/servicenow
+files:
+  - path: bin/servicenow
+    mode: 493

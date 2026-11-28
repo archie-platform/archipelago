@@ -1,0 +1,29 @@
+apiVersion: dev.archie.package.v1
+displayName: Confidence
+description: Check that the evidence an agent read supports the diagnosis behind an action. Advisory, recorded with the gap it found and setting no ceiling, until its judge passes a recorded evaluation.
+version: 1.0.0
+contributes:
+  extensions:
+    - surface: guard
+      path: bin/confidence
+files:
+  - path: bin/confidence
+    mode: 493
+settings:
+  - key: judge_api
+    label: Judge API
+    description: systemone (default) or openai-decisions.
+  - key: judge_base_url
+    label: Judge URL
+    description: The judge endpoint, including its version segment. Required for systemone; defaults to the OpenAI API for openai-decisions.
+  - key: judge_model
+    label: Judge model
+    description: Required for systemone; defaults to gpt-6-luna for openai-decisions.
+  - key: judge_api_key
+    label: Judge API key
+    secret: true
+    description: Only when the endpoint needs one.
+  - key: eval_max_age_days
+    label: Evaluation age limit
+    type: number
+    description: How many days a passing evaluation stays trusted. Defaults to 90.

@@ -1,0 +1,11 @@
+apiVersion: dev.archie.package.v1
+displayName: Incus
+description: Lists Incus containers, runs allow-listed read-only commands inside them, snapshots them, and deletes cache directories confined to per-container paths. Settings name the endpoint, pinned server certificate, containers, commands and snapshot window; the client credential slot holds the certificate and key.
+version: 0.1.1
+contributes:
+  extensions:
+    - surface: connector
+      path: bin/incus
+files:
+  - path: bin/incus
+    mode: 493

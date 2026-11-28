@@ -1,0 +1,2 @@
+# The host connector's helpers, and nothing else, as root.
+archie ALL=(root) NOPASSWD: /usr/local/libexec/archie/directory-sizes, /usr/local/libexec/archie/old-files, /usr/local/libexec/archie/delete-old-files, /usr/local/libexec/archie/timer-control

@@ -1,0 +1,20 @@
+apiVersion: dev.archie.package.v1
+displayName: Telegram
+description: Delivers messages and approval requests to the Telegram users an operator allows, turns their Approve and Deny taps into approval.answer events, and links their Telegram account to an Archie account through a /start code. The user_ids setting lists who may answer; the bot credential slot holds the bot token.
+version: 0.1.2
+grants:
+  egress: [api.telegram.org:443]
+  credentials: [bot]
+settings:
+  - key: user_ids
+    label: User IDs
+    description: Telegram user IDs that may answer, separated by commas.
+    required: true
+    type: list
+contributes:
+  extensions:
+    - surface: connector
+      path: bin/telegram
+files:
+  - path: bin/telegram
+    mode: 493
