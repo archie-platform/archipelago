@@ -25,3 +25,27 @@ authority:
 files:
   - path: bin/vault
     mode: 493
+releases:
+  - version: 1.2.0
+    released: "2026-11-27"
+    changes:
+      - kind: added
+        text: "Authenticates to Vault and OpenBao with Kubernetes service accounts or AppRole, with namespace and custom CA support."
+      - kind: added
+        text: "Reads the token from a file with VAULT_TOKEN_FILE."
+      - kind: added
+        text: "Can serve over gRPC with mutual TLS as a remote extension."
+  - version: 1.1.0
+    released: "2026-10-25"
+    changes:
+      - kind: fixed
+        text: "A missing key is reported as not found, not as an unavailable engine."
+      - kind: changed
+        text: "Reads over the Vault API (KV v1 or v2), so no vault CLI is needed on the host."
+  - version: 1.0.0
+    released: "2026-10-05"
+    changes:
+      - kind: added
+        text: "Resolves secret references from a KV secret over the Vault or OpenBao API."
+      - kind: security
+        text: "Refuses keys that would be read as CLI flags."

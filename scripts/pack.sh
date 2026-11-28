@@ -33,9 +33,13 @@ printf '{}' >"$work/config.json"
 config=$(blob "$work/config.json")
 layer=$(blob "$work/layer.tgz")
 
+# The store's descriptor decoder rejects unknown fields, and release notes and
+# setting examples ride only in the extension catalogue.
+yq 'del(.releases) | del(.settings[].example)' "$root/$dir/package.yaml" >"$work/descriptor.yaml"
+
 jq -n --arg config "$config" --arg layer "$layer" \
   --argjson layersize "$(stat -c %s "$work/layer.tgz")" \
-  --rawfile descriptor "$root/$dir/package.yaml" '{
+  --rawfile descriptor "$work/descriptor.yaml" '{
     schemaVersion: 2,
     mediaType: "application/vnd.oci.image.manifest.v1+json",
     config: {mediaType: "application/vnd.oci.empty.v1+json", digest: $config, size: 2},

@@ -6,18 +6,22 @@ settings:
   - key: timezone
     label: Time zone
     description: IANA time zone, such as Australia/Sydney. Defaults to UTC.
+    example: 'Australia/Sydney'
   - key: start
     label: Start hour
     description: First working hour in local time. Defaults to 9.
     type: number
+    example: '9'
   - key: end
     label: End hour
     description: First hour after business hours in local time. Defaults to 17.
     type: number
+    example: '17'
   - key: days
     label: Working days
     description: Comma-separated weekday numbers, with Sunday as 0. Defaults to Monday through Friday.
     type: list
+    example: '1,2,3,4,5'
 contributes:
   extensions:
     - surface: guard
@@ -25,3 +29,14 @@ contributes:
 files:
   - path: bin/business-hours
     mode: 493
+releases:
+  - version: 1.0.1
+    released: "2026-11-27"
+    changes:
+      - kind: fixed
+        text: "The time zone, start, end and working days settings now show on the install screen."
+  - version: 1.0.0
+    released: "2026-11-16"
+    changes:
+      - kind: added
+        text: "Holds actions that change something outside working hours at propose and wait."

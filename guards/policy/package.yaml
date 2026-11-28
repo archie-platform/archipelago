@@ -15,12 +15,16 @@ settings:
     type: text
     required: true
     description: The organisation's rules in plain language, one rule per line.
+    example: |-
+      Never restart a database during business hours.
+      Never delete data without a snapshot.
   - key: judge_api
     label: Judge API
     description: systemone (default) or openai-decisions.
   - key: judge_base_url
     label: Judge URL
     description: The judge endpoint, including its version segment. Required for systemone; defaults to the OpenAI API for openai-decisions.
+    example: 'https://judge.example.com/v1'
   - key: judge_model
     label: Judge model
     description: Required for systemone; defaults to gpt-6-luna for openai-decisions.
@@ -32,7 +36,17 @@ settings:
     label: Minimum confidence
     type: number
     description: Below this a violation is reported as unclear. Defaults to 0.7.
+    example: '0.7'
   - key: eval_max_age_days
     label: Evaluation age limit
     type: number
     description: How many days a passing evaluation stays trusted. Defaults to 90.
+    example: '90'
+releases:
+  - version: 1.0.0
+    released: "2026-11-16"
+    changes:
+      - kind: added
+        text: "Judges each action against your plain-language policy. It is advisory until its judge passes a recorded evaluation."
+      - kind: added
+        text: "Every judge call records its payload and response, and the OpenAI Decisions API is available as a judge backend."

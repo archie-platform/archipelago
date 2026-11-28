@@ -46,6 +46,11 @@ so every one of them holds to these before it ships:
 - **Authority is declared in package.yaml** (env, egress hosts), and nothing
   else is assumed. Input that reaches a CLI is validated so it cannot become a
   flag.
+- **Release notes live in package.yaml.** A `releases` list, newest first,
+  gives each version its `released` date (YYYY-MM-DD), optional `min_archie`
+  and `changes`, each a `kind` (added, changed, fixed, security or removed)
+  and one sentence of `text`. A setting may carry an `example`. Add the entry
+  in the commit that raises `version`.
 - **The security check has a table test** covering forged and wrong-party
   input.
 

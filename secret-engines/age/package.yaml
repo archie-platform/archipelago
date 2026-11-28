@@ -13,3 +13,21 @@ authority:
 files:
   - path: bin/age
     mode: 493
+releases:
+  - version: 1.1.1
+    released: "2026-10-25"
+    changes:
+      - kind: fixed
+        text: "SSH private keys and plugin identities work again as the age identity."
+  - version: 1.1.0
+    released: "2026-10-25"
+    changes:
+      - kind: fixed
+        text: "A missing key is reported as not found, not as an unavailable engine."
+      - kind: changed
+        text: "Decrypts with the age library, so no age CLI is needed on the host."
+  - version: 1.0.0
+    released: "2026-10-04"
+    changes:
+      - kind: added
+        text: "Resolves secret references from an age-encrypted key=value file."

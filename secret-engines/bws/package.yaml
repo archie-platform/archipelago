@@ -15,3 +15,18 @@ authority:
 files:
   - path: bin/bws
     mode: 493
+releases:
+  - version: 1.1.0
+    released: "2026-10-27"
+    changes:
+      - kind: fixed
+        text: "Secrets are refreshed every five minutes and a failed read is retried, instead of caching the first result until restart."
+      - kind: fixed
+        text: "List failures now include the CLI's error output."
+  - version: 1.0.0
+    released: "2026-10-07"
+    changes:
+      - kind: added
+        text: "Resolves secret references from Bitwarden Secrets Manager through the bws CLI."
+      - kind: fixed
+        text: "Declares the Bitwarden API hosts the CLI reaches."

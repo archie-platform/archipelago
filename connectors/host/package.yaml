@@ -10,6 +10,7 @@ settings:
     description: The hosts it reaches, as JSON, each with its pinned host key and allowed paths.
     required: true
     type: text
+    example: '[{"name": "web-1", "address": "web-1.example.com:22", "host_key": "ssh-ed25519 AAAA...", "paths": ["/var/log"]}]'
 contributes:
   extensions:
     - surface: connector
@@ -17,3 +18,25 @@ contributes:
 files:
   - path: bin/host
     mode: 493
+releases:
+  - version: 0.1.2
+    released: "2026-11-27"
+    changes:
+      - kind: changed
+        text: "Rebuilt on the current connector SDK. Behaviour is unchanged."
+  - version: 0.1.1
+    released: "2026-11-27"
+    changes:
+      - kind: fixed
+        text: "The hosts setting is now accepted. Before, every setting was refused as undeclared and the connector could not start."
+      - kind: fixed
+        text: "The ssh credential slot and the hosts setting now show on the install screen, so the package can be installed."
+  - version: 0.1.0
+    released: "2026-11-16"
+    changes:
+      - kind: added
+        text: "Read-only lookups over SSH on configured hosts: filesystem usage, directory sizes and old files, with pinned host keys."
+      - kind: added
+        text: "Typed actions to delete old files, enable or disable an allowed timer, and set one config key, each judged on its declared effect."
+      - kind: security
+        text: "Lookups are confined to the path roots configured for each host, and any other path is refused."

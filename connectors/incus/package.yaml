@@ -9,3 +9,16 @@ contributes:
 files:
   - path: bin/incus
     mode: 493
+releases:
+  - version: 0.1.1
+    released: "2026-11-27"
+    changes:
+      - kind: changed
+        text: "Rebuilt on the current connector SDK. Behaviour is unchanged."
+  - version: 0.1.0
+    released: "2026-11-21"
+    changes:
+      - kind: added
+        text: "Lists Incus containers, runs allow-listed read-only commands inside them, snapshots them, and deletes cache directories confined to per-container paths."
+      - kind: added
+        text: "Every lookup and action declares its effect, including privilege changes and secret access."

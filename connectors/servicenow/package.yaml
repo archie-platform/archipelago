@@ -10,10 +10,12 @@ settings:
     label: Instance URL
     description: The instance's base URL, for example https://dev12345.service-now.com.
     required: true
+    example: 'https://example.service-now.com'
   - key: poll_interval_seconds
     label: Poll interval, seconds
     description: How often change requests and incidents are polled for events. Defaults to 30.
     type: number
+    example: '30'
 contributes:
   extensions:
     - surface: connector
@@ -21,3 +23,20 @@ contributes:
 files:
   - path: bin/servicenow
     mode: 493
+releases:
+  - version: 0.1.1
+    released: "2026-11-27"
+    changes:
+      - kind: changed
+        text: "Rebuilt on the current connector SDK. Behaviour is unchanged."
+  - version: 0.1.0
+    released: "2026-11-21"
+    changes:
+      - kind: added
+        text: "Records incidents and change requests, delivers change approvals and rejections back as events, and answers CMDB lookups and change-calendar blackouts."
+      - kind: added
+        text: "The api credential slot takes a basic username and password or a bearer token."
+      - kind: fixed
+        text: "Matches the real ServiceNow Table API, including blackout schedules, reference fields and an approval that changes in place."
+      - kind: changed
+        text: "Every lookup and action declares its effect."

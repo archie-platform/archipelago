@@ -9,3 +9,21 @@ contributes:
 files:
   - path: bin/sops
     mode: 493
+releases:
+  - version: 2.0.0
+    released: "2026-11-15"
+    changes:
+      - kind: changed
+        text: "Decrypts with the sops library instead of the CLI, so no sops CLI is needed on the host."
+      - kind: changed
+        text: "Takes the file from settings and an age identity from its secrets, not the SOPS_FILE variable."
+  - version: 1.1.0
+    released: "2026-10-25"
+    changes:
+      - kind: fixed
+        text: "A missing key is reported as not found, not as an unavailable engine."
+  - version: 1.0.0
+    released: "2026-10-04"
+    changes:
+      - kind: added
+        text: "Resolves secret references from a sops-encrypted file through the sops CLI."

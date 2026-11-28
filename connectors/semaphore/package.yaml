@@ -8,15 +8,18 @@ settings:
   - key: base_url
     label: Base URL
     required: true
+    example: 'https://semaphore.example.com'
   - key: project_id
     label: Project
     required: true
     type: number
+    example: '1'
   - key: templates
     label: Templates
     description: The job templates it may launch, as JSON.
     required: true
     type: text
+    example: '[{"action": "restart_service", "template_id": 4, "description": "Restart a service"}]'
 contributes:
   extensions:
     - surface: connector
@@ -24,3 +27,29 @@ contributes:
 files:
   - path: bin/semaphore
     mode: 493
+releases:
+  - version: 0.1.2
+    released: "2026-11-27"
+    changes:
+      - kind: changed
+        text: "Rebuilt on the current connector SDK. Behaviour is unchanged."
+  - version: 0.1.1
+    released: "2026-11-27"
+    changes:
+      - kind: fixed
+        text: "The base URL, project and templates settings are now accepted. Before, they were refused as undeclared and the connector could not start."
+      - kind: fixed
+        text: "The api credential slot and the settings now show on the install screen, so the package can be installed."
+  - version: 0.1.0
+    released: "2026-11-21"
+    changes:
+      - kind: added
+        text: "Launches the Semaphore job templates you declare, once per idempotency key."
+      - kind: added
+        text: "A template's summary fills in the values of the action being judged."
+      - kind: security
+        text: "A template that would run on every host is refused, and only declared variables are passed."
+      - kind: fixed
+        text: "An action that may have run is reported as an unknown outcome instead of an error, and a failed task status read is retried."
+      - kind: changed
+        text: "Each template states its effect, including privilege changes and secret access, or it is unavailable in chat."

@@ -11,6 +11,7 @@ settings:
     description: Telegram user IDs that may answer, separated by commas.
     required: true
     type: list
+    example: '123456789, 987654321'
 contributes:
   extensions:
     - surface: connector
@@ -18,3 +19,29 @@ contributes:
 files:
   - path: bin/telegram
     mode: 493
+releases:
+  - version: 0.1.2
+    released: "2026-11-27"
+    changes:
+      - kind: changed
+        text: "Rebuilt on the current connector SDK. Behaviour is unchanged."
+  - version: 0.1.1
+    released: "2026-11-27"
+    changes:
+      - kind: fixed
+        text: "The user_ids setting is now accepted. Before, it was refused as undeclared and the connector could not start."
+      - kind: fixed
+        text: "The bot credential slot and the setting now show on the install screen, so the package can be installed."
+  - version: 0.1.0
+    released: "2026-11-22"
+    changes:
+      - kind: added
+        text: "Delivers messages and approval requests to allowed Telegram users, and turns their Approve and Deny taps into answers."
+      - kind: added
+        text: "Delivers chat messages."
+      - kind: added
+        text: "Links a Telegram account to an Archie account with a /start code."
+      - kind: fixed
+        text: "A long message is sent in parts instead of failing for ever."
+      - kind: fixed
+        text: "A message Telegram refuses is a permanent failure and is not retried."

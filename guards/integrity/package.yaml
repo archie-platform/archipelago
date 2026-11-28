@@ -16,6 +16,7 @@ settings:
   - key: judge_base_url
     label: Judge URL
     description: The judge endpoint, including its version segment. Defaults to the OpenAI API for openai-decisions. No judge runs when empty for systemone.
+    example: 'https://judge.example.com/v1'
   - key: judge_model
     label: Judge model
     description: Defaults to gpt-6-luna for openai-decisions.
@@ -27,7 +28,17 @@ settings:
     label: Minimum confidence
     type: number
     description: The confidence a trusted judge needs to promote a signal. Defaults to 0.9.
+    example: '0.9'
   - key: eval_max_age_days
     label: Evaluation age limit
     type: number
     description: How many days a passing evaluation stays trusted. Defaults to 90.
+    example: '90'
+releases:
+  - version: 1.0.0
+    released: "2026-11-16"
+    changes:
+      - kind: added
+        text: "Holds actions whose input trips the auditor's rule lens, with a judge that stays advisory until its evaluation passes."
+      - kind: added
+        text: "Every judge call records its payload and response, and the OpenAI Decisions API is available as a judge backend."
