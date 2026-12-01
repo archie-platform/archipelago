@@ -28,6 +28,22 @@ const (
 	targetKind        = "container"
 )
 
+// The settings the connector reads and the credential slot it reads them from.
+// package.yaml declares the same ones, so the install screen asks for them and
+// core accepts the values; the test compares the two.
+const (
+	settingEndpoint           = "endpoint"
+	settingServerCertificate  = "server_certificate"
+	settingContainers         = "containers"
+	settingCommands           = "commands"
+	settingDefaultEnvironment = "default_environment"
+	settingSnapshotWindow     = "snapshot_window"
+
+	credentialSlot        = "client"
+	credentialCertificate = credentialSlot + ".certificate"
+	credentialKey         = credentialSlot + ".key"
+)
+
 // Container is one container the connector may act on, from the containers
 // setting. A container not listed is never touched.
 type Container struct {
@@ -60,12 +76,12 @@ type incusConnector struct {
 }
 
 func newIncus(cfg connector.Config) (*incusConnector, error) {
-	u, err := url.Parse(cfg.Settings["endpoint"])
+	u, err := url.Parse(cfg.Settings[settingEndpoint])
 	if err != nil || u.Scheme != "https" || u.Host == "" {
-		return nil, fmt.Errorf("endpoint %q must be an https URL", cfg.Settings["endpoint"])
+		return nil, fmt.Errorf("endpoint %q must be an https URL", cfg.Settings[settingEndpoint])
 	}
-	serverCert := cfg.Settings["server_certificate"]
-	clientCert, clientKey := cfg.Secrets["client.certificate"], cfg.Secrets["client.key"]
+	serverCert := cfg.Settings[settingServerCertificate]
+	clientCert, clientKey := cfg.Secrets[credentialCertificate], cfg.Secrets[credentialKey]
 	if serverCert == "" {
 		return nil, errors.New("server_certificate must pin the server's certificate")
 	}
@@ -79,19 +95,19 @@ func newIncus(cfg connector.Config) (*incusConnector, error) {
 func configure(settings map[string]string, api incusAPI) (*incusConnector, error) {
 	var containers []Container
 	var commands []Command
-	if err := json.Unmarshal([]byte(settings["containers"]), &containers, json.RejectUnknownMembers(true)); err != nil {
+	if err := json.Unmarshal([]byte(settings[settingContainers]), &containers, json.RejectUnknownMembers(true)); err != nil {
 		return nil, fmt.Errorf("containers setting: %w", err)
 	}
-	if s := settings["commands"]; s != "" {
+	if s := settings[settingCommands]; s != "" {
 		if err := json.Unmarshal([]byte(s), &commands, json.RejectUnknownMembers(true)); err != nil {
 			return nil, fmt.Errorf("commands setting: %w", err)
 		}
 	}
 	c := &incusConnector{
 		api: api, containers: map[string]Container{}, commands: map[string]Command{},
-		defaultEnv: settings["default_environment"], now: time.Now,
+		defaultEnv: settings[settingDefaultEnvironment], now: time.Now,
 	}
-	if w := settings["snapshot_window"]; w != "" {
+	if w := settings[settingSnapshotWindow]; w != "" {
 		d, err := time.ParseDuration(w)
 		if err != nil || d <= 0 {
 			return nil, fmt.Errorf("snapshot_window %q must be a positive duration", w)

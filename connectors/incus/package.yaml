@@ -1,7 +1,39 @@
 apiVersion: dev.archie.package.v1
 displayName: Incus
 description: Lists Incus containers, runs allow-listed read-only commands inside them, snapshots them, and deletes cache directories confined to per-container paths. Settings name the endpoint, pinned server certificate, containers, commands and snapshot window; the client credential slot holds the certificate and key.
-version: 0.1.1
+version: 0.1.2
+grants:
+  credentials: [client]
+settings:
+  - key: endpoint
+    label: Endpoint
+    description: The Incus API base URL, over https. The client certificate authenticates to it.
+    required: true
+    example: 'https://incus.example.com:8443'
+  - key: server_certificate
+    label: Server certificate
+    description: The certificate the server presents, in PEM, so a different server on that address is refused.
+    required: true
+    type: text
+  - key: containers
+    label: Containers
+    description: The containers it may act on, as JSON, each with its project, name, environment and the cache paths a delete may remove something under. A container not listed is never touched.
+    required: true
+    type: text
+    example: '[{"project": "default", "name": "web-1", "environment": "production", "cache_paths": ["/var/cache/runner"]}]'
+  - key: commands
+    label: Read-only commands
+    description: The read-only commands an agent may ask for, as JSON, each with a name and the fixed argv it runs inside a container. The agent supplies no argument.
+    type: text
+    example: '[{"name": "disk_usage", "argv": ["/usr/bin/df", "-P", "-B1"]}]'
+  - key: default_environment
+    label: Default environment
+    description: The environment reported for a container that names none.
+  - key: snapshot_window
+    label: Snapshot window
+    description: How recent a snapshot must be for a delete to count as recoverable, as a duration such as 24h. Without one, every delete is irreversible.
+    type: duration
+    example: 24h
 contributes:
   extensions:
     - surface: connector
@@ -10,6 +42,11 @@ files:
   - path: bin/incus
     mode: 493
 releases:
+  - version: 0.1.2
+    released: "2026-12-01"
+    changes:
+      - kind: fixed
+        text: "The endpoint, server certificate, containers, commands, default environment and snapshot window settings and the client credential slot now show on the install screen, so the package can be installed."
   - version: 0.1.1
     released: "2026-11-27"
     changes:

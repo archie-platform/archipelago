@@ -4,10 +4,13 @@ import (
 	"context"
 	"encoding/json/jsontext"
 	"fmt"
+	"os"
 	"slices"
 	"strings"
 	"testing"
 	"time"
+
+	"go.yaml.in/yaml/v3"
 
 	"github.com/archie-platform/archipelago/sdk/connector"
 	connectorv1 "github.com/archie-platform/archipelago/sdk/connector/v1"
@@ -203,5 +206,68 @@ func TestEveryToolDeclaresItsEffects(t *testing.T) {
 
 	if names := connector.UndeclaredEffects((&incusConnector{}).Describe()); len(names) > 0 {
 		t.Fatalf("no declared effects for %v", names)
+	}
+}
+
+// packageEntry is the part of package.yaml the install screen reads.
+type packageEntry struct {
+	Grants struct {
+		Credentials []string `yaml:"credentials"`
+	} `yaml:"grants"`
+	Settings []struct {
+		Key      string `yaml:"key"`
+		Label    string `yaml:"label"`
+		Type     string `yaml:"type"`
+		Required bool   `yaml:"required"`
+	} `yaml:"settings"`
+}
+
+// TestPackageDeclaresTheSettingsItReads guards archie-core#182: the published
+// entry declared no settings and no credential slot, so the install screen
+// asked for nothing and the connector refused to start without an endpoint.
+func TestPackageDeclaresTheSettingsItReads(t *testing.T) {
+	raw, err := os.ReadFile("package.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var entry packageEntry
+	if err := yaml.Unmarshal(raw, &entry); err != nil {
+		t.Fatal(err)
+	}
+
+	want := map[string]struct {
+		kind     string
+		required bool
+	}{
+		settingEndpoint:           {"", true},
+		settingServerCertificate:  {"text", true},
+		settingContainers:         {"text", true},
+		settingCommands:           {"text", false},
+		settingDefaultEnvironment: {"", false},
+		settingSnapshotWindow:     {"duration", false},
+	}
+	declared := map[string]bool{}
+	for _, s := range entry.Settings {
+		w, ok := want[s.Key]
+		switch {
+		case !ok:
+			t.Errorf("package.yaml declares setting %q, which the connector doesn't read", s.Key)
+		case declared[s.Key]:
+			t.Errorf("package.yaml declares setting %q twice", s.Key)
+		case s.Type != w.kind || s.Required != w.required:
+			t.Errorf("setting %q = type %q required %v, want type %q required %v", s.Key, s.Type, s.Required, w.kind, w.required)
+		case strings.TrimSpace(s.Label) == "":
+			t.Errorf("setting %q has no label", s.Key)
+		}
+		declared[s.Key] = true
+	}
+	for key := range want {
+		if !declared[key] {
+			t.Errorf("the connector reads setting %q, which package.yaml doesn't declare", key)
+		}
+	}
+	if !slices.Equal(entry.Grants.Credentials, []string{credentialSlot}) {
+		t.Errorf("credential slots = %v, want %v, which holds %s and %s",
+			entry.Grants.Credentials, []string{credentialSlot}, credentialCertificate, credentialKey)
 	}
 }
