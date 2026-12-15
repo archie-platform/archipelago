@@ -37,14 +37,17 @@ fi
 printf '{}' >"$work/config.json"
 config=$(blob "$work/config.json")
 layer=$(blob "$work/layer")
-jq -cn --arg config "$config" --arg layer "$layer" --arg media "$media" --arg annotation "$annotation" \
+# One manifest format across old and new packages: the descriptor is already
+# published under these digests, and a manifest's whitespace is part of its
+# digest.
+jq -n --arg config "$config" --arg layer "$layer" --arg media "$media" --arg annotation "$annotation" \
   --argjson size "$(stat -c %s "$work/layer")" --rawfile descriptor "$work/descriptor" '{
     schemaVersion: 2,
     mediaType: "application/vnd.oci.image.manifest.v1+json",
     config: {mediaType: "application/vnd.oci.empty.v1+json", digest: $config, size: 2},
     layers: [{mediaType: $media, digest: $layer, size: $size}],
     annotations: {($annotation): $descriptor}
-  }' >"$work/manifest.json"
+  }' | tr -d '\n' >"$work/manifest.json"
 manifest=$(blob "$work/manifest.json")
 
 printf '{"imageLayoutVersion":"1.0.0"}' >"$work/oci/oci-layout"
