@@ -28,4 +28,5 @@ jobs:
       - name: Publish packages and the signed catalogue
         env:
           ARCHIPELAGO_CATALOGUE_KEY: ${{ secrets.ARCHIPELAGO_CATALOGUE_KEY }}
+          ARCHIPELAGO_CATALOGUE_PUBLIC_KEY: ${{ vars.ARCHIPELAGO_CATALOGUE_PUBLIC_KEY }}
         run: scripts/publish.sh ghcr.io/archie-platform/archipelago
