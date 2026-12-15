@@ -38,12 +38,16 @@ while IFS= read -r descriptor; do
   name=$(basename "$dir")
   jq -e --arg name "$name" '.name == $name and (.version | type == "string" and length > 0)' "$descriptor" >/dev/null
   version=$(jq -r .version "$descriptor")
-  reference="$registry/connectors-$name"
+  # The surface follows the contract the manifest declares, as archie-core reads it.
+  surface=$(jq -r 'if (.capabilities.judge // false) then "guards"
+    elif ([.operations[]? | select(.class == "secret")] | length) > 0 then "secret-engines"
+    else "connectors" end' "$descriptor")
+  reference="$registry/$surface-$name"
   digest=$("$root/scripts/pack.sh" "$dir" "$reference:$version")
-  entries+=("$(jq -cn --arg name "$name" --arg version "$version" \
+  entries+=("$(jq -cn --arg name "$name" --arg surface "$surface" --arg version "$version" \
     --arg description "$(jq -r '.description // ""' "$descriptor")" \
     --arg reference "$reference" --arg digest "$digest" \
-    '{name: $name, surface: "connectors", version: $version, description: $description, reference: $reference, digest: $digest}')")
+    '{name: $name, surface: $surface, version: $version, description: $description, reference: $reference, digest: $digest}')")
 done < <(find "$root/packages" -mindepth 2 -maxdepth 2 -name manifest.json | LC_ALL=C sort)
 
 printf '%s\n' "${entries[@]}" | jq -cs '{packages: .}' | tr -d '\n' >"$work/catalogue.json"
