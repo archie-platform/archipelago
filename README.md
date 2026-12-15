@@ -2,13 +2,14 @@
 
 **The archie-core marketplace.**
 
-One directory per extension surface; each surface directory holds one
-subdirectory per extension. An extension ships as a package: a `package.yaml`
-plus its Go source or data files.
+Scripted extensions live under `packages/<name>/`, with a `manifest.json`
+and an `index.ts`. Archie runs them in process through its package host.
+The surface directories below also retain older extensions and data packages.
 
 ## Layout
 
 ```
+packages/<name>/         manifest.json + TypeScript source
 secret-engines/<name>/   package.yaml + Go source, served over secretengine.v1
 workflows/<name>/        package.yaml + workflow YAML, projected into workflow-definitions
 channels/<name>/         package.yaml + Go source, served over channel.v1 (email)
@@ -43,9 +44,8 @@ so every one of them holds to these before it ships:
   the host.
 - **Operator data outside the extension's job is left untouched.** It changes
   only what it acted on (the email channel marks only routed mail read).
-- **Authority is declared in package.yaml** (env, egress hosts), and nothing
-  else is assumed. Input that reaches a CLI is validated so it cannot become a
-  flag.
+- **Authority is declared in the package manifest**, and nothing else is
+  assumed. Input that reaches a CLI is validated so it cannot become a flag.
 - **Release notes live in package.yaml.** A `releases` list, newest first,
   gives each version its `released` date (YYYY-MM-DD), optional `min_archie`
   and `changes`, each a `kind` (added, changed, fixed, security or removed)
@@ -58,14 +58,17 @@ so every one of them holds to these before it ships:
 
 Every push to `main` packs each package to `ghcr.io/archie-platform/archipelago`
 and publishes the catalogue that lists them, signed with the
-`ARCHIPELAGO_CATALOGUE_KEY` secret. archie-core trusts that catalogue's key,
-so its Extensions page lists every package with an Install button.
+`ARCHIPELAGO_CATALOGUE_KEY` secret. Set the repository variable
+`ARCHIPELAGO_CATALOGUE_PUBLIC_KEY` to the public trust root configured in
+archie-core. Publishing stops before uploading packages if the signature doesn't
+verify against it. Configure the same trust root in core before switching a
+catalogue source. The Extensions page can install scripted connector packages.
 
 For a package under development, pack it to a local registry and install it by
 reference:
 
 ```
-scripts/pack.sh secret-engines/bws localhost:5001/bws:1.0.0   # prints the digest
+scripts/pack.sh packages/github localhost:5001/connectors-github:0.1.0
 ```
 
 Then accept the authority the package declares, and enable it. An extension runs only while all three hold.

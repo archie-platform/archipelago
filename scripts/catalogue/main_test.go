@@ -26,6 +26,7 @@ func TestRunStampsAndSigns(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Setenv("ARCHIPELAGO_CATALOGUE_KEY", base64.StdEncoding.EncodeToString(signer.Seed()))
+	t.Setenv("ARCHIPELAGO_CATALOGUE_PUBLIC_KEY", base64.StdEncoding.EncodeToString(public))
 
 	signature, err := run([]string{input, stamped})
 	if err != nil {
@@ -57,6 +58,35 @@ func TestRunStampsAndSigns(t *testing.T) {
 	}
 	if len(doc.Packages) != 1 || doc.Packages[0]["name"] != "github" {
 		t.Fatalf("stamped layer lost its packages: %s", written)
+	}
+}
+
+// A publisher must not sign with an identity other than the configured trust root.
+func TestRunRejectsUntrustedSigner(t *testing.T) {
+	dir := t.TempDir()
+	input, stamped := filepath.Join(dir, "input"), filepath.Join(dir, "stamped")
+	if err := os.WriteFile(input, []byte(`{"packages":[]}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	public, signer, err := ed25519.GenerateKey(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	other, _, err := ed25519.GenerateKey(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("ARCHIPELAGO_CATALOGUE_KEY", base64.StdEncoding.EncodeToString(signer.Seed()))
+	t.Setenv("ARCHIPELAGO_CATALOGUE_PUBLIC_KEY", base64.StdEncoding.EncodeToString(other))
+	if _, err := run([]string{input, stamped}); err == nil {
+		t.Fatal("signed with a different trust root")
+	}
+	if _, err := os.Stat(stamped); !os.IsNotExist(err) {
+		t.Fatal("wrote the catalogue for an untrusted signer")
+	}
+	t.Setenv("ARCHIPELAGO_CATALOGUE_PUBLIC_KEY", base64.StdEncoding.EncodeToString(public))
+	if _, err := run([]string{input, stamped}); err != nil {
+		t.Fatal(err)
 	}
 }
 
@@ -100,5 +130,22 @@ func TestRunRefuses(t *testing.T) {
 	}
 	if _, err := run([]string{input}); err == nil {
 		t.Fatal("wrong argument count: err = nil, want an error")
+	}
+}
+
+// The publisher reads back the public trust root of the configured seed, so a
+// catalogue's key can be matched against the instance that trusts it.
+func TestRunKeyPrintsTheSeedsPublicKey(t *testing.T) {
+	public, signer, err := ed25519.GenerateKey(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("ARCHIPELAGO_CATALOGUE_KEY", base64.StdEncoding.EncodeToString(signer.Seed()))
+	got, err := run([]string{"key"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got != base64.StdEncoding.EncodeToString(public) {
+		t.Fatalf("key = %q, want the seed's public key", got)
 	}
 }
